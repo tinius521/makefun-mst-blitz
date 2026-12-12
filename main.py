@@ -11,16 +11,11 @@ def main():
         ans = -1
     else:
         n, m = data[0], data[1]
-        vals = data[2:2 + 3 * m]
         if n <= 1:
             ans = 0
         else:
-            edges = []
-            for i in range(m):
-                u, v, w = vals[3 * i], vals[3 * i + 1], vals[3 * i + 2]
-                if u != v:
-                    edges.append((w, u, v))
-            edges.sort()
+            it = iter(data[2:2 + 3 * m])
+            edges = sorted((w, u, v) for u, v, w in zip(it, it, it) if u != v)
             parent = list(range(n))
             size = [1] * n
 
