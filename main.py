@@ -21,11 +21,13 @@ def main():
             edges.sort()
             parent = list(range(n))
             size = [1] * n
+            find_parent = parent
+            find_size = size
 
             def find(x):
-                while parent[x] != x:
-                    parent[x] = parent[parent[x]]
-                    x = parent[x]
+                while find_parent[x] != x:
+                    find_parent[x] = find_parent[find_parent[x]]
+                    x = find_parent[x]
                 return x
 
             total = 0
@@ -34,10 +36,10 @@ def main():
                 ru, rv = find(u), find(v)
                 if ru == rv:
                     continue
-                if size[ru] < size[rv]:
+                if find_size[ru] < find_size[rv]:
                     ru, rv = rv, ru
-                parent[rv] = ru
-                size[ru] += size[rv]
+                find_parent[rv] = ru
+                find_size[ru] += find_size[rv]
                 total += w
                 taken += 1
                 if taken == n - 1:
