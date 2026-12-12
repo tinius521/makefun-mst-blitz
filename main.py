@@ -4,7 +4,8 @@ import os
 def main():
     in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    name = os.listdir(in_dir)[0]
+    names = sorted(n for n in os.listdir(in_dir) if not n.startswith("."))
+    name = names[0]
     with open(os.path.join(in_dir, name), "rb") as f:
         data = list(map(int, f.read().split()))
     if len(data) < 2:
@@ -14,8 +15,10 @@ def main():
         if n <= 1:
             ans = 0
         else:
-            it = iter(data[2:2 + 3 * m])
-            edges = sorted((w, u, v) for u, v, w in zip(it, it, it) if u != v)
+            lim = min(3 * m, len(data) - 2)
+            edges = [(data[i + 2], data[i], data[i + 1])
+                     for i in range(2, 2 + lim, 3) if data[i] != data[i + 1]]
+            edges.sort()
             parent = list(range(n))
             size = [1] * n
 
